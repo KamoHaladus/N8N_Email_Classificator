@@ -1,31 +1,35 @@
-# N8N_Email_Classificator
+# N8N Email Classifier
 
-Workflow to process emails, assign them certain priorities and eventually clean up the inbox.
+Workflow n8n do przetwarzania poczty: klasyfikuje wiadomości, nadaje im priorytety i porządkuje skrzynkę odbiorczą.
 
 ## Email Cleaner
 
-Węzeł początkowy całego procesu. Służy do określenia ogólnej konfiguracji procesu, tj.:
+Węzeł początkowy całego procesu. Określa jego ogólną konfigurację:
 
-- liczba przebiegów,
-- czy wysłać raport po każdym przebiegu,
-- ile wiadomości należy pobrać dla pojedynczego przebiegu.
+- liczbę przebiegów,
+- wysyłanie raportu po każdym przebiegu (tak/nie),
+- liczbę wiadomości pobieranych w jednym przebiegu.
 
 ## Email Controller
 
-Główny węzeł całego procesu. Odpowiada za pobranie pakietu wiadomości i przekazanie ich pojedynczo do klasyfikatora. Kontroler wysyła również raport na kanał Telegrama z informacją, ile wiadomości zostało:
+Główny węzeł całego procesu. Pobiera pakiet wiadomości i przekazuje je pojedynczo do klasyfikatora. Wysyła również na kanał w Telegramie raport z liczbą wiadomości:
 
 - sklasyfikowanych,
 - oznaczonych etykietami,
 - usuniętych.
 
-## Email Classificator
+## Email Classifier
 
-Logika procesu klasyfikacji. Odsiewam wiadomości, które nie mają dla mnie wartości, a wiadomościom ważnym przypisuję etykietę. Newslettery kategoryzuję za pomocą agenta AI i ostatecznie zapisuję do Notion, aby później zrobić ich podsumowanie i wyciągnąć esencję.
+Logika procesu klasyfikacji:
+
+- wiadomości, które nie mają dla mnie wartości, są odsiewane,
+- ważne wiadomości otrzymują etykietę,
+- newslettery są kategoryzowane przez agenta AI i zapisywane w Notion, aby później można było je podsumować i wyciągnąć z nich esencję.
 
 ## Pozostałe węzły
 
-Inne węzły procesu służą do opakowania interakcji z serwisami zewnętrznymi. Celem jest odpowiednia obsługa wyjątków i możliwość niezależnego testowania małych części procesu. Nie odwzorowałem mojej intencji dostatecznie, ale podjąłem pierwsze kroki, aby zapewnić czytelność i testowalność.
+Pozostałe węzły opakowują interakcje z serwisami zewnętrznymi. Ich celem jest odpowiednia obsługa wyjątków oraz możliwość niezależnego testowania małych części procesu. Obecna struktura nie oddaje jeszcze w pełni tego zamysłu, ale jest pierwszym krokiem w stronę czytelności i testowalności.
 
 ## Kolejny etap
 
-Kolejnym etapem jest proces do przetwarzania tematów technicznych zgromadzonych w bazie danych Notion.
+Kolejnym etapem jest proces przetwarzania tematów technicznych zgromadzonych w bazie danych Notion.
